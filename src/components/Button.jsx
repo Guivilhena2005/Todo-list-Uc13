@@ -18,7 +18,7 @@ const TAMANHOS = {
 function Button ({ variant = 'primary' , size = 'md' , className = '' , children , ...props}) {
     return (
         <Button 
-        className={'inline-flex items-center justify-center gap-2 font-display font-medium rounded-full curso-pointer transition disable:opacity-50 disable:cursor-not-allowed ${VARIANTES[variant] ${TAMANHOS[size] ${classname}'}
+        className={'inline-flex items-center justify-center gap-2 font-display font-medium rounded-full cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed ' + VARIANTES[variant] + ' ' + TAMANHOS[size] + ' ' + className}
         {...props}
         >
             {children}
