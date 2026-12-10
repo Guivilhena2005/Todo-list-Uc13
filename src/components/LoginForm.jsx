@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LoginFormink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 import { Button} from './Button'
 import { Card } from './Card'
