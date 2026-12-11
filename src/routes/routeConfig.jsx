@@ -4,6 +4,7 @@ import { CadastroPage } from '../pages/CadastroPage'
 import { LandingPage } from '../pages/LandingPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
+import { SobrePage } from '../pages/SobrePage'
 
 const routeConfig = [
   {
@@ -12,6 +13,7 @@ const routeConfig = [
       { path: '/', element: <LandingPage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/cadastro', element: <CadastroPage /> },
+      { path: '/sobre', element: <SobrePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
