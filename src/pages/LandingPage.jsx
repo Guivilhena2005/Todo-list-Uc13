@@ -1,16 +1,20 @@
+
+import { LandingBenefits } from '../components/LandingBenefits'
+import { LandingCTA } from '../components/LandingCTA'
+import { LandingFeatures } from '../components/LandingFeatures'
+import { LandingFooter } from '../components/LandingFooter'
+import { LandingHero } from '../components/LandingHero'
+
 function LandingPage() {
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-16">
-      <div className="max-w-narrow text-center">
-        <h1 className="font-display text-3xl font-bold text-primary">
-          ToDo List
-        </h1>
-        <p className="mt-4 text-md leading-relaxed text-on-surface-muted">
-          Organize suas tarefas com prioridade e prazo, em um só lugar.
-        </p>
-      </div>
-    </div>
-  );
+    <>
+      <LandingHero />
+      <LandingFeatures />
+      <LandingBenefits />
+      <LandingCTA />
+      <LandingFooter />
+    </>
+  )
 }
 
-export { LandingPage };
+export { LandingPage }
