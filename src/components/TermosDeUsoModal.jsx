@@ -12,7 +12,6 @@ function TermosDeUsoModal({ open, onClose }) {
       title="Termos de Uso"
     >
       <div className="flex flex-col gap-4 text-on-surface text-sm leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
-
         <section>
           <h4 className={TITULO_SECAO}>
             1. O que é o ToDo List
@@ -77,7 +76,6 @@ function TermosDeUsoModal({ open, onClose }) {
           Nenhum dado é enviado a servidores reais; tudo é
           simulado e armazenado só no seu navegador.
         </p>
-
       </div>
     </Modal>
   )
