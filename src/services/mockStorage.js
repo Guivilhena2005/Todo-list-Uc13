@@ -7,7 +7,7 @@ function chaveDe(colecao) {
 function readCollection(colecao, fixture) {
     const chave = chaveDe(colecao)
     const bruto = localStorage.getItem(chave)
-    if bruto === null) {
+    if (bruto === null) {
         const semeada = [...fixture]
         localStorage.setItem(chave, JSON.stringify(semeada))
         return semeada
