@@ -102,7 +102,7 @@ function SobrePage() {
           <p className="text-on-surface-muted">
             Desenvolvido por{' '}
             <strong className="text-primary">
-              Jeremias O Nunes
+              Luiz Guilherme Vilhena Pereira
             </strong>
           </p>
 
