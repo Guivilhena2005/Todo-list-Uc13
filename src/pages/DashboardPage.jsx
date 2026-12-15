@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
-import { useAuth } from '../context/authContext'
+import { useAuth } from '../context/AuthContext'
 
 function DashboardPage() {
   const { usuario, carregando, logout } = useAuth()
