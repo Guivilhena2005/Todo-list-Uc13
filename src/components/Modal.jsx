@@ -1,12 +1,16 @@
 
 import { X } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useId , useRef } from 'react'
 import { createPortal } from 'react-dom'
 
 function Modal({ open, onClose, title, children }) {
+  const titleId = useId()
+  const dialoRef = useRef(null)
+  const previouslyFocusedRef = useRef(null)
   useEffect(() => {
     if (!open) return
-
+    previouslyFocusedRef.current = document.activeElement
+    dialoRef.current?.focus()
     function aoTeclar(evento) {
       if (evento.key === 'Escape') onClose()
     }
@@ -15,6 +19,7 @@ function Modal({ open, onClose, title, children }) {
 
     return () => {
       document.removeEventListener('keydown', aoTeclar)
+      previouslyFocusedRef.current?.focus?.()
     }
   }, [open, onClose])
 
@@ -26,14 +31,16 @@ function Modal({ open, onClose, title, children }) {
       onClick={onClose}
     >
       <div
+        ref={dialoRef}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby={titleId}
+        tabIndex={-1}
         className="w-full max-w-[420px] bg-surface-raised border border-outline rounded-lg shadow-lg p-6 flex flex-col gap-4"
         onClick={(evento) => evento.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display font-bold text-md">
+          <h2 id={titleId} className='font-display font-display font-bold text-md'>
             {title}
           </h2>
 

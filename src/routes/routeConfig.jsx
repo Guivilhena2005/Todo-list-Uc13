@@ -7,7 +7,7 @@ import { LandingPage } from '../pages/LandingPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SobrePage } from '../pages/SobrePage'
-import { TaskPage } from '../pages/TaskPage'
+import { TaskPage } from '../pages/TasksPage'
 import { RequireAuth } from './guards/RequireAuth'
 
 const routeConfig = [
