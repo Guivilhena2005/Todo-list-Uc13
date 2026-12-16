@@ -10,7 +10,7 @@ import { useAuth } from '../context/AuthContext'
 
 function CadastroForm() {
   const navigate = useNavigate()
-  const { cadastar } = useAuth()
+  const { cadastrar } = useAuth()
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
@@ -61,8 +61,8 @@ function CadastroForm() {
 
     setEnviando(true)
     try {
-      await cadastar(nome, email, senha)
-      navigate('/dashboard')
+    await cadastrar({ nome, email, senha })      
+    navigate('/dashboard')
     } catch (e) {
       setErro(e.message)
     } finally {

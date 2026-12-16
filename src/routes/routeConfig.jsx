@@ -7,7 +7,7 @@ import { LandingPage } from '../pages/LandingPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SobrePage } from '../pages/SobrePage'
-import { TaskPage } from '../pages/TasksPage'
+import { TasksPage } from '../pages/TasksPage'
 import { RequireAuth } from './guards/RequireAuth'
 
 const routeConfig = [
@@ -28,7 +28,7 @@ const routeConfig = [
         element: <AuthenticatedLayout />,
         children: [
           { path: '/dashboard', element: <DashboardPage /> },
-          { path: '/tasks', element: <TaskPage /> },
+          { path: '/tasks', element: <TasksPage /> },
         ],
       },
     ],

@@ -32,6 +32,7 @@ async function verificarCredenciais(email, senha) {
 async function criar(dados) { 
   await delay(400) 
   const usuarios = getAll() 
+  
   if (usuarios.some((usuario) => usuario.email.toLowerCase() === dados.email.toLowerCase())) { 
     throw new Error('Já existe uma conta com este e-mail.') 
   } 
