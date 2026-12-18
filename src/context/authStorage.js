@@ -1,16 +1,15 @@
-const CHAVE_SESSAO = 'todolist:sessao'
+const CHAVE_TOKEN = 'todolist:token'
 
-function lerUsuarioIdPersistido() {
-    return localStorage.getItem(CHAVE_SESSAO)
+function lerToken() {
+    return localStorage.getItem(CHAVE_TOKEN)
 }
 
-function persistirUsuarioId(usuarioId) {
-    if (usuarioId) {
-        localStorage.setItem(CHAVE_SESSAO, usuarioId)
-} else {
-    localStorage.removeItem(CHAVE_SESSAO)
+function persistirToken(token) {
+    if (token) {
+        localStorage.setItem(CHAVE_TOKEN , token)
+    } else {
+        localStorage.removeItem(CHAVE_TOKEN)
     }
 }
 
-export { lerUsuarioIdPersistido , persistirUsuarioId}
-
+export { lerToken , persistirToken }

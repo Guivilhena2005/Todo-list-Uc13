@@ -1,90 +1,103 @@
 
 import { createContext, useContext, useEffect, useState } from 'react'
 
+import { registrarAoSessaoInvalida } from '../services/httpClient'
 import { usuarioService } from '../services/usuarioService'
-import { lerUsuarioIdPersistido, persistirUsuarioId } from './authStorage'
+import { lerToken, persistirToken } from './authStorage'
 
 const AuthContext = createContext(null)
 
 function AuthProvider({ children }) {
-  const [usuario, setUsuario] = useState(null)
-  const [carregando, setCarregando] = useState(true)
+    const [usuario, setUsuario] = useState(null)
+    const [carregando, setCarregando] = useState(true)
 
-  useEffect(() => {
-    let cancelado = false
+    useEffect(() => {
+        let cancelado = false
 
-    async function hidratar() {
-      try {
-        const usuarioId = lerUsuarioIdPersistido()
-        if (!usuarioId) return
+        registrarAoSessaoInvalida(() => {
+            persistirToken(null)
+            setUsuario(null)
+        })
 
-        const encontrado = await usuarioService.buscarPorId(usuarioId)
+        async function hidratar() {
+            if (!lerToken()) return
 
-        if (cancelado) return
+            try {
+                const conta = await usuarioService.buscarContaAtual()
 
-        if (encontrado) {
-          setUsuario(encontrado)
-        } else {
-          persistirUsuarioId(null)
+                if (!cancelado) {
+                    setUsuario(conta)
+                }
+            } catch {
+                persistirToken(null)
+
+                if (!cancelado) {
+                    setUsuario(null)
+                }
+            }
         }
-      } catch {
-        persistirUsuarioId(null)
-      }
+
+        hidratar().finally(() => {
+            if (!cancelado) {
+                setCarregando(false)
+            }
+        })
+
+        return () => {
+            cancelado = true
+        }
+    }, [])
+
+    function abrirSessao(sessao) {
+        persistirToken(sessao.accessToken)
+        setUsuario(sessao.usuario)
+        return sessao.usuario
     }
 
-    hidratar().finally(() => {
-      if (!cancelado) setCarregando(false)
-    })
+    async function login(email, senha) {
+        const sessao = await usuarioService.verificarCredenciais(email, senha)
 
-    return () => {
-      cancelado = true
-    }
-  }, [])
+        if (!sessao) {
+            return null
+        }
 
-  async function login(email, senha) {
-    const encontrado = await usuarioService.verificarCredenciais(email, senha)
-
-    if (!encontrado) {
-      return null
+        return abrirSessao(sessao)
     }
 
-    setUsuario(encontrado)
-    persistirUsuarioId(encontrado.id)
-    return encontrado
-  }
+    function logout() {
+        setUsuario(null)
+        persistirToken(null)
+    }
 
-  function logout() {
-    setUsuario(null)
-    persistirUsuarioId(null)
-  }
+    async function cadastrar(dados) {
+        const sessao = await usuarioService.criar(dados)
+        return abrirSessao(sessao)
+    }
 
-  async function cadastrar(dados) {
-    const novoUsuario = await usuarioService.criar(dados)
-    setUsuario(novoUsuario)
-    persistirUsuarioId(novoUsuario.id)
-    return novoUsuario
-  }
+    const valor = {
+        usuario,
+        autenticado: !!usuario,
+        carregando,
+        login,
+        logout,
+        cadastrar,
+    }
 
-  const valor = {
-    usuario,
-    autenticado: !!usuario,
-    carregando,
-    login,
-    logout,
-    cadastrar,
-  }
-
-  return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>
+    return (
+        <AuthContext.Provider value={valor}>
+            {children}
+        </AuthContext.Provider>
+    )
 }
 
 function useAuth() {
-  const contexto = useContext(AuthContext)
+    const contexto = useContext(AuthContext)
 
-  if (!contexto) {
-    throw new Error('useAuth precisa ser usado dentro de um AuthProvider.')
-  }
+    if (!contexto) {
+        throw new Error('useAuth precisa ser usado dentro de um AuthProvider.')
+    }
 
-  return contexto
+    return contexto
 }
 
 export { AuthProvider, useAuth }
