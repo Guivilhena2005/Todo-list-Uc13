@@ -1,128 +1,28 @@
-import {
-  delay,
-  generateId,
-  readCollection,
-  writeCollection,
-} from "./mockStorage";
-
-const COLECAO = "tasks";
-
-const tasksFixture = [
-  {
-    id: "task-1",
-    usuarioId: "usuario-1",
-    titulo: "Revisar proposta do cliente",
-    status: "pendente",
-    prioridade: "urgente",
-    prazo: "2026-01-05",
-    criadoEm: "2026-01-01T10:00:00.000Z",
-    atualizadoEm: "2026-01-01T10:00:00.000Z",
-    concluidoEm: null,
-  },
-  {
-    id: "task-2",
-    usuarioId: "usuario-1",
-    titulo: "Organizar planilha de gastos",
-    status: "pendente",
-    prioridade: "media",
-    prazo: "2026-01-20",
-    criadoEm: "2026-01-02T09:00:00.000Z",
-    atualizadoEm: "2026-01-02T09:00:00.000Z",
-    concluidoEm: null,
-  },
-  {
-    id: "task-3",
-    usuarioId: "usuario-1",
-    titulo: "Comprar presente de aniversário",
-    status: "pendente",
-    prioridade: "baixa",
-    prazo: null,
-    criadoEm: "2026-01-03T14:00:00.000Z",
-    atualizadoEm: "2026-01-03T14:00:00.000Z",
-    concluidoEm: null,
-  },
-  {
-    id: "task-4",
-    usuarioId: "usuario-1",
-    titulo: "Enviar relatório mensal",
-    status: "concluida",
-    prioridade: "alta",
-    prazo: "2026-01-04",
-    criadoEm: "2025-12-28T08:00:00.000Z",
-    atualizadoEm: "2026-01-03T09:00:00.000Z",
-    concluidoEm: "2026-01-03T09:00:00.000Z",
-  },
-];
-
-function getAll() {
-  return readCollection(COLECAO, tasksFixture);
-}
-
-async function listarPorUsuario(usuarioId) {
-  await delay(300);
-  return getAll().filter((task) => task.usuarioId === usuarioId);
-}
-
-async function criar(dados) {
-  await delay(400);
-
-  const agora = new Date().toISOString();
-
-  const novaTask = {
-    ...dados,
-    id: generateId("task"),
-    status: "pendente",
-    criadoEm: agora,
-    atualizadoEm: agora,
-    concluidoEm: null,
-  };
-
-  writeCollection(COLECAO, [novaTask, ...getAll()]);
-
-  return novaTask;
-}
-
-async function atualizar(id, dadosParciais) {
-  await delay(300);
-  const tasks = getAll();
-  const index = tasks.findIndex((task) => task.id === id);
-  if (index === -1) {
-    throw new Error("Tarefa não encontrada.");
-  }
-  const atual = tasks[index];
-  const vaiConcluir =
-    dadosParciais.status === "concluida" && atual.status !== "concluida";
-  const vaiReabrir =
-    dadosParciais.status === "pendente" && atual.status === "concluida";
-  const atualizada = {
-    ...atual,
-    ...dadosParciais,
-    atualizadoEm: new Date().toISOString(),
-    concluidoEm: vaiConcluir
-      ? new Date().toISOString()
-      : vaiReabrir
-        ? null
-        : atual.concluidoEm,
-  };
-  const proximas = [...tasks];
-  proximas[index] = atualizada;
-  writeCollection(COLECAO, proximas);
-  return atualizada;
-}
-async function remover(id) {
-  await delay(300);
-  const task = getAll();
-  writeCollection(
-    COLECAO,
-    task.filter((task) => task.id !== id),
-  );
-}
-
-const taskService = {
-  listarPorUsuario,
-  criar,
-  atualizar,
-  remover,
-};
-
-export { taskService };
+import { requisicao } from './httpClient' 
+  
+const LIMITE = 200 
+  
+async function listar(filtros = {}) { 
+  return requisicao('/tasks', { consulta: { ...filtros, limit: LIMITE } }) 
+} 
+  
+async function criar(dados) { 
+  return requisicao('/tasks', { metodo: 'POST', corpo: dados }) 
+} 
+  
+async function atualizar(id, dadosParciais) { 
+  return requisicao(`/tasks/${id}`, { metodo: 'PATCH', corpo: dadosParciais }) 
+} 
+  
+async function remover(id) { 
+  await requisicao(`/tasks/${id}`, { metodo: 'DELETE' }) 
+} 
+  
+const taskService = { 
+  listar, 
+  criar, 
+  atualizar, 
+  remover, 
+} 
+  
+export { taskService } 
